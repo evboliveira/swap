@@ -102,15 +102,21 @@ for ig = 0:length(listg)-1
 
 			#### direct NM entanglement entropy
 
-			exponent=0
+			exp_num=0
+			exp_denom=0
 			for i=1:Nsites
-				for k=1:Nsites
-					if k != i
-						exponent += (rep1[i]-(mmax+1))*(rep1[k]-(mmax+1)) + (rep2[i]-(mmax+1))*(rep2[k]-(mmax+1)) - 2*(rep1[i]-(mmax+1))*(rep2[k]-(mmax+1))
-					end
-				end
+				exp_num += (rep1[i] - rep2[i])^2
+				exp_denom += rep1[i] - rep2[i]
+			# 	for k=1:Nsites
+			# 		if k == i
+			# 			a = (1/Nsites -1)
+			# 		else
+			# 			a = 1/Nsites
+			# 		end
+			# 		exponent += a*(rep1[i]-(mmax+1))*(rep1[k]-(mmax+1)) + (rep2[i]-(mmax+1))*(rep2[k]-(mmax+1)) - 2*(rep1[i]-(mmax+1))*(rep2[k]-(mmax+1))
+			# 	end
 			end
-			directNMswap[conf] = exp(exponent)	
+			directNMswap[conf] = exp(-exp_num + (1/Nsites)*exp_denom^2)
 		end
 
 		directNMswap_avg = mean(directNMswap)
